@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sadval.ru — интернет-магазин</title>
+<meta name="claude:search" content="Учебный интернет-магазин Sadval.ru на русском языке. Есть каталог с поиском и фильтрами, корзина, избранное, рассрочка, личный кабинет и настройки темы. Логотип вращается в 3D.">
+<style>
+:root{--a:#d7141f;--bg:#f2f3f7;--c:#fff;--t:#15161a;--m:#666b76;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);color-scheme:light}
+:root[data-mode=dark]{--bg:#121318;--c:#1d1f26;--t:#f1f2f5;--m:#9a9fac;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:15px/1.45 system-ui,sans-serif}
+header{position:sticky;top:env(safe-area-inset-top,0);background:var(--c);z-index:5;padding:8px 12px;box-shadow:0 1px 6px #0002}
+.logo{background:#fff;color:#000;border-radius:8px;padding:2px 10px;font-weight:900;font-size:22px;text-decoration:none}.logo b,.d b{color:#d7141f}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+nav{display:grid;grid-template-columns:repeat(7,1fr);margin-top:6px}nav a{position:relative;text-align:center;text-decoration:none;color:var(--t);font-size:clamp(8.5px,2.4vw,13px);padding:4px 0;border-radius:10px;white-space:nowrap}nav a span{display:block;font-size:19px}nav a.on{background:var(--a);color:#fff}nav em{position:absolute;top:0;right:2px;background:#d7141f;color:#fff;border-radius:9px;padding:0 4px;font-style:normal;font-size:10px}
+#gear{font-size:24px;text-decoration:none}
+#splash{position:fixed;inset:0;z-index:50;background:#fff;display:grid;place-content:center;justify-items:center;gap:40px;perspective:700px;animation:out .5s 2.6s forwards}
+.cube{width:110px;height:110px;position:relative;transform-style:preserve-3d;animation:spin 2.6s ease-in-out}
+.cube i{position:absolute;inset:0;display:grid;place-items:center;font:900 60px system-ui;font-style:normal;color:#fff;background:#d7141f;border:3px solid #fff}
+.cube i:nth-child(odd){background:#000}
+#splash .logo{font-size:40px;animation:zoom 1.6s both}
+@keyframes spin{from{transform:rotateX(-30deg) rotateY(0)}to{transform:rotateX(-20deg) rotateY(405deg)}}
+@keyframes zoom{from{opacity:0;transform:translateZ(-600px) rotateX(80deg)}to{opacity:1;transform:none}}
+@keyframes out{to{opacity:0;visibility:hidden}}
+@media(prefers-reduced-motion:reduce){#splash{display:none}}
+main{max-width:1100px;margin:auto;padding:12px}
+input,select,textarea{font:inherit;padding:9px;border:1px solid #8885;border-radius:8px;background:var(--c);color:var(--t);max-width:100%}
+button{font:inherit;border:0;border-radius:8px;padding:8px 12px;background:var(--a);color:#fff;cursor:pointer}button.s{background:var(--bg);color:var(--t)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:10px}
+.card,.box{background:var(--c);border-radius:14px;padding:10px}.box{margin-bottom:10px}
+.card{display:flex;flex-direction:column;gap:5px}.card a{color:inherit;text-decoration:none}
+.ph{aspect-ratio:1;background:#fff;border-radius:10px;display:grid;place-items:center;font-size:64px;overflow:hidden}.ph img{width:100%;height:100%;object-fit:contain}
+.pr{font-size:18px;font-weight:800}s{color:var(--m);font-size:13px}.m{color:var(--m);font-size:13px}.sale{color:var(--a);font-weight:700}
+.ban{display:block;color:#fff;text-decoration:none;border-radius:16px;padding:18px;background:var(--g);font-size:20px;font-weight:800}.ban small{display:block;font-size:14px;font-weight:400}
+.bans{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:12px 0}
+.stage{perspective:700px;height:130px;display:grid;place-items:center;background:#fff;border-radius:16px;overflow:hidden}
+.d{position:relative;transform-style:preserve-3d;animation:r 6s ease-in-out infinite alternate;font-size:clamp(44px,13vw,80px);font-weight:900;color:#000}
+.d span{position:absolute;inset:0;white-space:nowrap;color:#999}.d span b{color:#7c0a11}.d i{position:relative;font-style:normal;white-space:nowrap;display:block;transform:translateZ(1px)}
+@keyframes r{from{transform:rotateY(-35deg) rotateX(12deg)}to{transform:rotateY(35deg) rotateX(-8deg)}}
+@media(prefers-reduced-motion:reduce){.d{animation:none;transform:rotateY(-20deg)}}
+h2{margin:16px 0 8px}
+</style></head><body>
+<div id="splash" onclick="this.remove()"><div class="cube"><i style="transform:rotateY(0deg) translateZ(55px)">S</i><i style="transform:rotateY(90deg) translateZ(55px)">S</i><i style="transform:rotateY(180deg) translateZ(55px)">S</i><i style="transform:rotateY(-90deg) translateZ(55px)">S</i><i style="transform:rotateX(90deg) translateZ(55px)">S</i><i style="transform:rotateX(-90deg) translateZ(55px)">S</i></div><div class="logo">Sadval<b>.ru</b></div></div>
+<header><div class="row" style="justify-content:space-between"><a class="logo" href="#home">Sadval<b>.ru</b></a><a id="gear" href="#settings" aria-label="Настройки">⚙️</a></div><input id="q" list="dl" type="search" placeholder="Поиск товаров" style="width:100%;margin-top:8px"><nav id="nav"></nav></header>
+<main id="app"></main><datalist id="dl"></datalist><button aria-label="Наверх" onclick="scrollTo({top:0,behavior:'smooth'})" style="position:fixed;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 70px);z-index:9;width:44px;height:44px;border-radius:50%">↑</button>
+<script>
+const G=[ // [категория, значок, бренд, строки: название|цена|скидка|год|характеристики]
+['Смартфоны','📱','Apple',`iPhone SE (2022)|24990|0|2022|4,7″;A15;12 Мп;64 ГБ
+iPhone 14|44990|10|2022|6,1″ OLED;A15;12 Мп;128 ГБ
+iPhone 14 Plus|49990|10|2022|6,7″ OLED;A15;12 Мп;128 ГБ
+iPhone 14 Pro|64990|8|2022|6,1″ 120 Гц;A16;48 Мп;128 ГБ
+iPhone 14 Pro Max|72990|8|2022|6,7″ 120 Гц;A16;48 Мп;128 ГБ
+iPhone 15|54990|7|2023|6,1″ OLED;A16;48 Мп;USB-C
+iPhone 15 Plus|61990|7|2023|6,7″ OLED;A16;48 Мп;USB-C
+iPhone 15 Pro|74990|10|2023|6,1″ 120 Гц;A17 Pro;титановый корпус
+iPhone 15 Pro Max|84990|10|2023|6,7″ 120 Гц;A17 Pro;зум 5×
+iPhone 16|62990|5|2024|6,1″ OLED;A18;48 Мп;128 ГБ
+iPhone 16 Plus|69990|5|2024|6,7″ OLED;A18;48 Мп;128 ГБ
+iPhone 16 Pro|84990|6|2024|6,3″ 120 Гц;A18 Pro;кнопка камеры
+iPhone 16 Pro Max|94990|6|2024|6,9″ 120 Гц;A18 Pro;кнопка камеры
+iPhone 16e|47990|8|2025|6,1″ OLED;A18;48 Мп;128 ГБ
+iPhone 17|69990|0|2025|6,3″ 120 Гц;A19;48 Мп;256 ГБ
+iPhone Air|84990|5|2025|6,5″ 120 Гц;A19 Pro;тонкий корпус
+iPhone 17 Pro|94990|5|2025|6,3″ 120 Гц;A19 Pro;три камеры 48 Мп;256 ГБ
+iPhone 17 Pro Max|109990|5|2025|6,9″ 120 Гц;A19 Pro;три камеры 48 Мп;256 ГБ
+iPhone 17e|54990|0|2026|A19;256 ГБ
+iPhone 18 Pro|129990|0|2026|A20 Pro;камера 48 Мп с переменной диафрагмой;256 ГБ
+iPhone 18 Pro Max|144990|0|2026|A20 Pro;переменная диафрагма;256 ГБ
+iPhone Duo|219990|0|2026|складной;A20 Pro`],
+['Смартфоны','📱','Samsung',`Samsung Galaxy S25 Ultra|84990|12|2025|6,9″ 120 Гц;Snapdragon 8 Elite;200 Мп;S Pen`],
+['Ноутбуки и компьютеры','💻','Apple',`MacBook Air M2|69990|10|2022|13,6″;чип M2;Wi-Fi 6
+MacBook Air M3|79990|10|2024|13″ или 15″;чип M3
+MacBook Air M4|89990|10|2025|13″;M4;16 ГБ;256 ГБ
+MacBook Air M5|104990|5|2026|13″;чип M5
+MacBook Neo|59990|0|2026|13″;A18 Pro;без вентилятора
+MacBook Pro 13 M2|89990|12|2022|13,3″;M2;Touch Bar
+MacBook Pro 14 M3|129990|10|2023|14,2″ 120 Гц;M3
+MacBook Pro 14 M4|149990|8|2024|14,2″ 120 Гц;M4;16 ГБ
+MacBook Pro 14 M5|164990|5|2025|14,2″ 120 Гц;M5;16 ГБ
+MacBook Pro 14 M6|189990|0|2026|14″;чип M6
+iMac M4|139990|5|2024|24″ 4,5K;M4;16 ГБ
+iMac M6|159990|0|2026|24″;чип M6
+Mac mini M4|59990|10|2024|M4;16 ГБ;256 ГБ
+Mac Studio (2022)|189990|10|2022|M1 Max или M1 Ultra
+Studio Display|154990|0|2022|монитор 27″ 5K`],
+['Ноутбуки и компьютеры','💻','ASUS',`ASUS Vivobook 15|54990|15|2024|15,6″;для учёбы и работы`],
+['Планшеты','📲','Apple',`iPad 10|32990|12|2022|10,9″;A14;USB-C
+iPad A16|36990|5|2025|11″;A16;128 ГБ
+iPad Air M1|49990|12|2022|10,9″;M1
+iPad Air M2|59990|10|2024|11″ или 13″;M2
+iPad Air M3|64990|8|2025|11″ или 13″;M3
+iPad Air M4|69990|0|2026|11″ или 13″;M4
+iPad mini A17 Pro|49990|7|2024|8,3″;A17 Pro
+iPad mini A20 Pro|74990|0|2026|OLED;A20 Pro;защита от воды
+iPad Pro M2|89990|10|2022|11″ или 12,9″ 120 Гц;M2
+iPad Pro M4|109990|8|2024|OLED 120 Гц;M4
+iPad Pro M5|119990|0|2025|OLED 120 Гц;M5`],
+['Часы','⌚','Apple',`Apple Watch Series 8|24990|15|2022|датчик температуры;Always-On
+Apple Watch SE 2|19990|15|2022|пульс;распознавание аварий
+Apple Watch Ultra|49990|15|2022|49 мм;титан
+Apple Watch Series 9|28990|12|2023|чип S9;двойное касание
+Apple Watch Ultra 2|59990|10|2023|49 мм;титан;S9
+Apple Watch Series 10|32990|10|2024|большой тонкий экран
+Apple Watch Series 11|36990|10|2025|Always-On;здоровье и спорт
+Apple Watch SE 3|24990|5|2025|чип S10;Always-On
+Apple Watch Ultra 3|69990|5|2025|49 мм;спутниковая связь
+Apple Watch Series 12|44990|0|2026|новые датчики сердца
+Apple Watch Ultra 4|79990|0|2026|для спорта и походов`],
+['Аудио','🎧','Apple',`AirPods Pro 2|15990|15|2022|шумоподавление;чип H2
+AirPods 4|12990|10|2024|открытая посадка;USB-C
+AirPods Pro 3|22990|8|2025|шумоподавление;датчик пульса
+AirPods 5|14990|0|2026|вкладыши
+AirPods Max 2|54990|0|2026|полноразмерные;шумоподавление
+HomePod 2|29990|10|2023|умная колонка`],
+['Аудио','🎧','JBL',`JBL Tune 770NC|8990|25|2023|накладные;Bluetooth;шумоподавление`],
+['Аксессуары и гаджеты','🥽','Apple',`Apple Vision Pro|329990|5|2024|гарнитура смешанной реальности
+Apple TV 4K (2022)|17990|10|2022|4K HDR;A15
+AirTag 2|3990|0|2026|поиск вещей`],
+['Игры','🎮','Sony',`PlayStation 5 Slim|57990|7|2023|1 ТБ;4K`],
+['Техника для дома','📺','Xiaomi',`Телевизор Xiaomi 55 4K|39990|30|2024|55″;4K;Smart TV`],
+['Техника для дома','🧹','Dyson',`Пылесос Dyson V15|59990|18|2021|беспроводной;лазерная подсветка пыли`],
+['Смартфоны','📱','Samsung',`Galaxy S24|49990|15|2024|AMOLED;Android
+Galaxy S24 Ultra|74990|15|2024|AMOLED;Android
+Galaxy S25|59990|10|2024|AMOLED;Android
+Galaxy A56|32990|8|2024|AMOLED;Android
+Galaxy A36|26990|10|2024|AMOLED;Android
+Galaxy Z Flip6|64990|20|2024|AMOLED;Android
+Galaxy Z Fold6|109990|18|2024|AMOLED;Android`],
+['Смартфоны','📱','Xiaomi',`Xiaomi 14T|39990|12|2024|AMOLED;Android
+Xiaomi 15|59990|8|2024|AMOLED;Android
+Redmi Note 13|15990|15|2024|AMOLED;Android
+Redmi Note 14 Pro|27990|10|2024|AMOLED;Android
+POCO X7 Pro|29990|7|2024|AMOLED;Android
+POCO F6|28990|14|2024|AMOLED;Android`],
+['Смартфоны','📱','HONOR',`HONOR 200|29990|18|2024|OLED;Android
+HONOR 400|34990|6|2024|OLED;Android
+HONOR Magic7 Pro|69990|10|2024|OLED;Android`],
+['Смартфоны','📱','realme',`realme 12 Pro|27990|20|2024|AMOLED;Android
+realme GT 6|39990|15|2024|AMOLED;Android`],
+['Ноутбуки и компьютеры','💻','Lenovo',`Lenovo IdeaPad Slim 3|44990|10|2024|Для учёбы, работы и игр
+Lenovo LOQ 15|89990|8|2024|Для учёбы, работы и игр
+Lenovo ThinkPad E14|74990|5|2024|Для учёбы, работы и игр`],
+['Ноутбуки и компьютеры','💻','HUAWEI',`HUAWEI MateBook D 16|62990|12|2024|16″;металлический корпус`],
+['Ноутбуки и компьютеры','💻','ASUS',`ASUS TUF Gaming A15|94990|10|2024|Производительный ноутбук
+ASUS Zenbook 14 OLED|99990|12|2024|Производительный ноутбук
+ASUS ROG Strix G16|149990|8|2024|Производительный ноутбук`],
+['Планшеты','📲','Samsung',`Galaxy Tab S9 FE|34990|15|2024|Android
+Galaxy Tab S10 Plus|79990|10|2024|Android
+Galaxy Tab A9|14990|12|2024|Android`],
+['Планшеты','📲','Xiaomi',`Xiaomi Pad 6|27990|18|2024|Android
+Xiaomi Pad 7|34990|8|2024|Android
+Redmi Pad SE|15990|15|2024|Android`],
+['Часы','⌚','Samsung',`Galaxy Watch7|19990|20|2024|Пульс;сон;спорт
+Galaxy Watch Ultra|39990|15|2024|Пульс;сон;спорт`],
+['Часы','⌚','Xiaomi',`Xiaomi Smart Band 9|3490|10|2024|Фитнес;уведомления
+Redmi Watch 5|8990|12|2024|Фитнес;уведомления`],
+['Аудио','🎧','Sony',`Sony WH-1000XM5|29990|20|2024|Bluetooth;шумоподавление
+Sony WF-1000XM5|21990|15|2024|Bluetooth;шумоподавление
+Sony WH-CH720N|9990|12|2024|Bluetooth;шумоподавление`],
+['Аудио','🎧','JBL',`JBL Flip 6|8990|18|2024|Bluetooth
+JBL Charge 5|12990|15|2024|Bluetooth
+JBL Tune 520BT|3990|20|2024|Bluetooth`],
+['Аудио','🎧','Samsung',`Galaxy Buds3 Pro|15990|22|2024|Беспроводные
+Galaxy Buds FE|6990|15|2024|Беспроводные`],
+['Игры','🎮','Sony',`PlayStation 5 Pro|89990|5|2024|Для PlayStation 5
+Геймпад DualSense|6990|10|2024|Для PlayStation 5
+PlayStation Portal|24990|8|2024|Для PlayStation 5`],
+['Игры','🎮','Nintendo',`Nintendo Switch 2|49990|5|2024|Игровая консоль
+Nintendo Switch OLED|31990|10|2024|Игровая консоль`],
+['Игры','🎮','Valve',`Steam Deck OLED|62990|7|2024|Портативный ПК для игр`],
+['Аксессуары и гаджеты','🔌','Apple',`Apple Pencil Pro|12990|8|2024|Оригинальный аксессуар
+Magic Mouse|8990|10|2024|Оригинальный аксессуар
+Зарядное устройство MagSafe|4990|10|2024|Оригинальный аксессуар`],
+['Аксессуары и гаджеты','🔌','Logitech',`Мышь Logitech MX Master 3S|8990|15|2024|Bluetooth
+Клавиатура Logitech K380|3990|20|2024|Bluetooth`],
+['Техника для дома','📺','Samsung',`Телевизор Samsung 50 Crystal UHD|44990|20|2024|Для дома
+Стиральная машина Samsung 8 кг|49990|15|2024|Для дома`],
+['Техника для дома','🧹','Xiaomi',`Робот-пылесос Xiaomi S20|19990|25|2024|Умный дом
+Очиститель воздуха Xiaomi 4 Lite|9990|15|2024|Умный дом
+Чайник Xiaomi Electric Kettle 2|2490|10|2024|Умный дом`],
+['Техника для дома','☕','DeLonghi',`Кофемашина DeLonghi Magnifica S|39990|18|2024|Зерновой кофе`],
+['Техника для дома','💇','Dyson',`Фен Dyson Supersonic|44990|12|2024|Уход за волосами
+Стайлер Dyson Airwrap|54990|10|2024|Уход за волосами`],
+];
+const slug=n=>n.toLowerCase().replace(/[()″]/g,'').trim().replace(/\s+/g,'-');
+const P=G.flatMap(([cat,e,br,t])=>t.split('\n').map(l=>{const[n,o,d,y,sp]=l.split('|'),old=+o;return{id:slug(n),n,cat,br,e,y,sp:sp.split(';'),old,d:+d,price:+d?Math.round(old*(1-d/100)/10)*10:old}}));
+let S={cart:{},fav:[],seen:[],orders:[],user:null,name:'',color:'#d7141f',mode:'light',photo:{},promo:false};
+try{Object.assign(S,JSON.parse(localStorage.sadval||'{}'))}catch(e){}
+const $=s=>document.querySelector(s),save=()=>{try{localStorage.sadval=JSON.stringify(S)}catch(e){toast('Не удалось сохранить: мало места')}};
+const rub=n=>n.toLocaleString('ru-RU')+' ₽',esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';'),get=id=>P.find(p=>p.id==id);
+let F={cat:'',br:'',max:'',sale:false,sort:''};
+function toast(t){const d=document.createElement('div');d.textContent=t;d.style.cssText='position:fixed;left:12px;right:12px;bottom:env(safe-area-inset-bottom,0px);margin-bottom:12px;background:#222;color:#fff;padding:12px;border-radius:10px;z-index:20;text-align:center';document.body.append(d);setTimeout(()=>d.remove(),2000)}
+// Фото: своё (загруженное) или файл img/<id>.jpg; если нет — значок
+const pic=p=>`<div class="ph">${p.e}<img alt="${p.n}" src="${S.photo[p.id]||'img/'+p.id+'.jpg'}" onload="this.parentNode.firstChild.textContent=''" onerror="this.remove()"></div>`;
+const price=p=>`<div><span class="pr">${rub(p.price)}</span> ${p.d?`<s>${rub(p.old)}</s> <span class="sale">−${p.d}%</span>`:''}</div>`;
+const card=p=>`<div class="card"><a href="#p-${p.id}">${pic(p)}<div>${p.n}</div></a>${price(p)}<div class="m">от ${rub(Math.ceil(p.price/12))}/мес</div><div class="row"><button onclick="add('${p.id}')">В корзину</button><button class="s" aria-label="Избранное" onclick="fav('${p.id}')">${S.fav.includes(p.id)?'❤️':'🤍'}</button></div></div>`;
+const list=(a,empty='Здесь пока пусто. Загляните в каталог.')=>a.length?`<div class="grid">${a.map(card).join('')}</div>`:`<div class="box">${empty}</div>`;
+const ban=(g,t,s,cat='')=>`<a class="ban" style="--g:${g}" href="#catalog" onclick="F={cat:'${cat}',br:'',max:'',sale:${!cat},sort:''}">${t}<small>${s}</small></a>`;
+const opt=(a,v,first)=>`<option value="">${first}</option>`+a.map(x=>`<option ${x==v?'selected':''}>${x}</option>`).join('');
+const uniq=k=>[...new Set(P.map(p=>p[k]))];
+const V={
+home:()=>`<div class="stage"><div class="d">${[...Array(10)].map((_,i)=>`<span aria-hidden="true" style="transform:translateZ(-${i*2}px)">Sadval<b>.ru</b></span>`).join('')}<i>Sadval<b>.ru</b></i></div></div>
+<h2>${S.name?esc(S.name)+', добро пожаловать!':'Добро пожаловать!'}</h2>
+<div class="bans">${ban('linear-gradient(120deg,#d7141f,#ff7a18)','🎄 Новогодняя распродажа','Скидки до 30%')}${ban('linear-gradient(120deg,#111,#4b4f63)','📱 iPhone 17','Рассрочка на 12 месяцев','Смартфоны')}${ban('linear-gradient(120deg,#0a5bd8,#16b8d4)','💻 Ноутбуки для учёбы','Выгода до 15%','Ноутбуки')}${ban('linear-gradient(120deg,#6a1fc2,#e0408f)','🎧 Звук в подарок','Наушники со скидкой до 25%','Аудио')}${ban('linear-gradient(120deg,#0c7a4b,#62b82f)','🏠 Уют дома','Техника до −30%','Техника для дома')}${ban('linear-gradient(120deg,#8a4b00,#d99a00)','🎟 Промокод SADVAL10','Ещё −10% в корзине')}</div>
+${chips()}<h2>Хиты и скидки</h2>${list([...P.filter(p=>p.id.startsWith('iphone-17')),...P.filter(p=>p.d>=20)])}
+${S.seen.length?'<h2>Вы смотрели</h2>'+list(S.seen.map(get).filter(Boolean)):''}`,
+catalog:()=>{const q=$('#q').value.trim().toLowerCase();let a=P.filter(p=>(!q||q.split(/\s+/).every(w=>(p.n+' '+p.br+' '+p.cat+' '+p.sp.join(' ')).toLowerCase().includes(w)))&&(!F.cat||p.cat==F.cat)&&(!F.br||p.br==F.br)&&(!F.max||p.price<=F.max)&&(!F.sale||p.d));
+if(F.sort)a.sort((x,y)=>(x.price-y.price)*(F.sort=='Дороже'?-1:1));
+return `<h2>Каталог</h2>${chips()}<p class="m">Найдено: ${a.length} <button class="s" onclick="reset()">Сбросить фильтры</button></p><div class="box row"><select onchange="flt('cat',this.value)">${opt(uniq('cat'),F.cat,'Все категории')}</select><select onchange="flt('br',this.value)">${opt(uniq('br'),F.br,'Все бренды')}</select><input type="number" placeholder="Цена до, ₽" value="${F.max}" onchange="flt('max',this.value)" style="width:130px"><select onchange="flt('sort',this.value)">${opt(['Дешевле','Дороже'],F.sort,'По популярности')}</select><label><input type="checkbox" ${F.sale?'checked':''} onchange="flt('sale',this.checked)"> Со скидкой</label></div>${list(a.slice(0,L),'Ничего не найдено. Измените запрос или фильтры.')}${a.length>L?'<p><button onclick="L+=24;draw()" style="width:100%">Показать ещё</button></p>':''}`},
+fav:()=>'<h2>Избранное</h2>'+list(S.fav.map(get).filter(Boolean)),
+cart:()=>{const it=Object.entries(S.cart).filter(([i])=>get(i));if(!it.length)return'<h2>Корзина</h2>'+(S.undo?'<button class="s" onclick="undo()">↩️ Вернуть удалённый товар</button>':'')+list([]);
+const t=total();return'<h2>Корзина</h2>'+(S.undo?'<button class="s" onclick="undo()">↩️ Вернуть удалённый товар</button>':'')+it.map(([i,n])=>`<div class="box row"><a href="#p-${i}" style="flex:1;color:inherit">${get(i).n}</a><b>${rub(get(i).price*n)}</b><button class="s" onclick="qty('${i}',-1)">−</button>${n}<button class="s" onclick="qty('${i}',1)">+</button><button class="s" onclick="qty('${i}',-99)">Удалить</button></div>`).join('')+`<div class="box"><div class="row"><input id="code" placeholder="Промокод"><button class="s" onclick="promo()">Применить</button></div><p class="pr">Итого: ${rub(t)}</p>${S.promo?'<p class="sale">Промокод −10% применён</p>':''}<p class="m">В рассрочку: ${rub(Math.ceil(t/12))} × 12 мес</p><p><select id="way" style="width:100%"><option>Самовывоз — бесплатно</option><option>Доставка курьером</option></select></p><p><input id="addr" placeholder="Адрес (для курьера)" style="width:100%"></p><button onclick="order()">Оформить заказ</button></div>`},
+account:()=>S.user?`<h2>Личный кабинет</h2><div class="box"><b>${esc(S.name||'Покупатель')}</b><br>${esc(S.user)}<br><button class="s" onclick="S.user=null;go()">Выйти</button></div><h2>История заказов</h2>${S.orders.map(o=>`<div class="box">Заказ от ${o.date}: <b>${rub(o.sum)}</b><div class="m">${o.items}<br>${o.way||''}</div><button class="s" onclick="again(${S.orders.indexOf(o)})">Повторить заказ</button></div>`).join('')||'<div class="box">Заказов пока нет.</div>'}`
+:`<h2>Вход и регистрация</h2><form class="box" onsubmit="login(event)"><p class="row"><input name="n" placeholder="Ваше имя" value="${esc(S.name)}" required><input name="m" type="email" placeholder="Email" required><input type="password" placeholder="Пароль (не сохраняется)" minlength="6" required></p><button>Войти</button><p class="m">Учебная версия: не вводите настоящий пароль.</p></form>`,
+settings:()=>`<h2>Настройки</h2><div class="box"><p>Как к вам обращаться?<br><input value="${esc(S.name)}" onchange="S.name=this.value.trim();go();toast('Имя сохранено')"></p><p>Тема<br><button class="s" onclick="S.mode='light';go()">☀️ Светлая</button> <button class="s" onclick="S.mode='dark';go()">🌙 Тёмная</button></p><p>Цвет сайта<br>${['#d7141f','#0a66d8','#0c7a4b','#7a2fd0','#d35400'].map(c=>`<button aria-label="${c}" style="background:${c};width:40px;height:40px" onclick="S.color='${c}';go()"></button>`).join(' ')} <input type="color" value="${S.color}" onchange="S.color=this.value;go()" aria-label="Свой цвет"></p><p>Загрузить много фото сразу<br><input type="file" accept="image/*" multiple onchange="bulk(this.files)"><br><span class="m">Назовите файлы как товары, например «iPhone 17.jpg».</span></p></div>`,
+help:()=>`<h2>Поддержка</h2><form class="box" onsubmit="event.preventDefault();this.reset();toast('Спасибо! Это демо: сообщение никуда не отправлено')"><p><input placeholder="Тема" required></p><p><textarea placeholder="Ваш вопрос" rows="4" style="width:100%" required></textarea></p><button>Отправить</button></form>`,
+about:()=>`<h2>О приложении Sadval.ru</h2><div class="box"><p>Sadval.ru — учебное приложение интернет-магазина: техника Apple с 2022 года и товары других брендов: всего ${P.length} товаров.</p><p><b>Что умеет приложение:</b></p><ul><li>искать и фильтровать товары;</li><li>показывать характеристики и сравнивать две модели;</li><li>считать скидки и рассрочку;</li><li>хранить корзину, избранное и историю просмотров;</li><li>оформлять учебные заказы с промокодом;</li><li>менять тему, цвет и обращаться к вам по имени.</li></ul><p class="m">Цены и скидки примерные. Оплата и доставка не настоящие.</p><p><b>Автор проекта: Джалалов Рамазан</b></p></div>`,
+p:id=>{const p=get(id);if(!p)return V.catalog();return`<button class="s" onclick="history.back()">← Назад</button><div class="box">${`<div style="max-width:340px">${pic(p)}</div>`}<h2>${p.n}</h2><h3>Характеристики</h3><ul><li>Бренд: ${p.br}</li><li>Категория: ${p.cat}</li><li>Год выхода: ${p.y}</li>${p.sp.map(x=>`<li>${x}</li>`).join('')}</ul>${price(p)}<p class="row"><button onclick="add('${id}')">В корзину</button><button class="s" onclick="fav('${id}')">${S.fav.includes(id)?'❤️ В избранном':'🤍 В избранное'}</button></p><p>Рассрочка 0%: <select onchange="$('#mo').textContent=rub(Math.ceil(${p.price}/this.value))+' в месяц'"><option value="3">3 мес</option><option value="6">6 мес</option><option value="12">12 мес</option></select> <b id="mo">${rub(Math.ceil(p.price/3))} в месяц</b></p><p><button class="s" onclick="cmp('${id}')">${C.includes(id)?'Убрать из сравнения':'⚖️ Сравнить'}</button></p>${C.length==2?`<div class="box row" style="align-items:start">${C.map(get).map(x=>`<div style="flex:1"><b>${x.n}</b><br>${rub(x.price)}<br>${x.y}<br>${x.sp.join('<br>')}</div>`).join('')}</div>`:C.length?'<p class="m">Откройте второй товар и нажмите «Сравнить».</p>':''}<p><a target="_blank" rel="noopener" style="color:var(--a)" href="https://yandex.ru/images/search?text=${encodeURIComponent(p.n)}">🔎 Найти фото этой модели</a></p><label class="m">Добавить фото этой модели: <input type="file" accept="image/*" onchange="up('${id}',this.files[0])"></label></div><h2>Похожие</h2>${list(P.filter(x=>x.cat==p.cat&&x.id!=id).slice(0,6),'Похожих товаров пока нет.')}`}
+};
+const M={home:['🏠','Главная'],catalog:['🗂','Каталог'],fav:['❤️','Избранное'],cart:['🛒','Корзина'],account:['👤','Кабинет'],help:['💬','Поддержка'],about:['📲','О нас']};
+let C=[],L=24;
+const chips=()=>`<div style="display:flex;gap:6px;overflow-x:auto">${uniq('cat').map(c=>`<button class="s" style="white-space:nowrap;background:${F.cat==c?'var(--a)':'var(--c)'};color:${F.cat==c?'#fff':'var(--t)'}" onclick="F.cat='${c}';F.br='';L=24;location.hash='catalog';draw()">${c}</button>`).join('')}</div>`;
+function reset(){F={cat:'',br:'',max:'',sale:false,sort:''};$('#q').value='';L=24;draw()}
+function undo(){const[i,n]=S.undo;S.cart[i]=n;delete S.undo;go()}
+function again(k){const o=S.orders[k];if(!o.ids)return toast('Этот заказ повторить нельзя');Object.assign(S.cart,o.ids);save();location.hash='cart'}
+function cmp(i){C=C.includes(i)?C.filter(x=>x!=i):[...C,i].slice(-2);draw()}
+function bulk(files){let n=0;for(const f of files){const i=slug(f.name.replace(/\.[^.]+$/,'').replace(/_/g,' '));if(get(i)){n++;up(i,f)}}toast('Фото распознано: '+n+' из '+files.length)}
+function draw(){let h=location.hash.slice(1)||'home',v=h.startsWith('p-')?'p':V[h]?h:'home';
+document.documentElement.dataset.mode=S.mode;document.documentElement.style.setProperty('--a',S.color);
+const n=Object.values(S.cart).reduce((a,b)=>a+b,0);
+$('#nav').innerHTML=Object.entries(M).map(([k,[ic,t]])=>`<a href="#${k}" class="${k==v?'on':''}"><span>${ic}</span>${t}${k=='cart'&&n?`<em>${n}</em>`:k=='fav'&&S.fav.length?`<em>${S.fav.length}</em>`:''}</a>`).join('');
+$('#app').innerHTML=V[v](h.slice(2))}
+function go(){save();draw()}
+function add(i){S.cart[i]=(S.cart[i]||0)+1;go();toast((S.name?S.name+', т':'Т')+'овар в корзине')}
+function qty(i,d){if(S.cart[i]+d<1)S.undo=[i,S.cart[i]];S.cart[i]+=d;if(S.cart[i]<1)delete S.cart[i];go()}
+function fav(i){S.fav=S.fav.includes(i)?S.fav.filter(x=>x!=i):[...S.fav,i];go()}
+function flt(k,v){L=24;F[k]=v;draw()}
+function total(){const t=Object.entries(S.cart).reduce((a,[i,n])=>a+(get(i)?get(i).price*n:0),0);return S.promo?Math.round(t*.9):t}
+function promo(){if($('#code').value.trim().toUpperCase()=='SADVAL10'){S.promo=true;go()}else toast('Такого промокода нет')}
+function order(){if(!S.user){location.hash='account';return toast('Сначала войдите в кабинет')}
+if($('#way').value.startsWith('Доставка')&&!$('#addr').value.trim())return toast('Введите адрес доставки');
+S.orders.unshift({date:new Date().toLocaleDateString('ru-RU'),sum:total(),way:$('#way').value,ids:{...S.cart},items:Object.entries(S.cart).map(([i,n])=>get(i).n+' × '+n).join(', ')});S.cart={};S.promo=false;save();location.hash='account';toast('Заказ оформлен (учебный)')}
+function login(e){e.preventDefault();S.name=e.target.n.value.trim();S.user=e.target.m.value;go()}
+function up(id,f){if(!f)return;const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),k=Math.min(1,500/Math.max(im.width,im.height));c.width=im.width*k;c.height=im.height*k;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);S.photo[id]=c.toDataURL('image/jpeg',.8);URL.revokeObjectURL(im.src);go()};im.src=URL.createObjectURL(f)}
+function seen(){const h=location.hash.slice(1),i=h.slice(2);if(h.startsWith('p-')&&get(i)){S.seen=[i,...S.seen.filter(x=>x!=i)].slice(0,4);save()}}
+onhashchange=()=>{seen();draw();scrollTo(0,0)};
+$('#q').oninput=()=>{if(location.hash!='#catalog')location.hash='catalog';else draw()};
+$('#dl').innerHTML=P.map(p=>`<option value="${p.n}">`).join('');
+seen();draw();
+</script></body></html>
